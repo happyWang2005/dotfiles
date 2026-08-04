@@ -1,0 +1,16 @@
+echo "message: .profile"
+. $HOME/.shared.profile
+export PATH=$PATH:$HOME/.local/bin/:$HOME/.cargo/bin
+export LANG=zh_CN.UTF-8
+export MESA_LOADER_DRIVER_OVERRIDE=kgsl
+if [ -f "$TMPDIR/dbus.pid" ] && [ -z "$DBUS_SESSION_BUS_ADDRESS" ]; then
+  export DBUS_SESSION_BUS_PID=$(cat $TMPDIR/dbus.pid 2>/dev/null)
+fi
+if [ -n "$DBUS_SESSION_BUS_PID" ] && [ -z "$DBUS_SESSION_BUS_ADDRESS" ]; then
+  export DBUS_SESSION_BUS_ADDRESS=$(cat $TMPDIR/dbus.address)
+fi
+
+export XDG_CONFIG_HOME=$HOME/.config
+export XDG_CACHE_HOME=$HOME/.cache
+export XDG_DATA_HOME=$HOME/.local/share
+export XDG_STATE_HOME=$HOME/.local/state

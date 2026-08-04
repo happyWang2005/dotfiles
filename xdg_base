@@ -1,0 +1,31 @@
+#用户目录
+  export XDG_CONFIG_HOME=$HOME/.config
+    #用户特定的配置文件应写入此处（类似于 /etc）。
+    #应默认为 $HOME/.config。
+  export XDG_CACHE_HOME=$HOME/.cache
+    #用户特定的非必需（缓存）数据应写入此处（类似于 /var/cache）。
+    #应默认为 $HOME/.cache。
+  export XDG_DATA_HOME=$HOME/.local/share
+    #用户特定的数据文件应写入此处（类似于 /usr/share）。
+    #应默认为 $HOME/.local/share。
+  export XDG_STATE_HOME=$HOME/.local/state
+    #用户特定的状态文件应写入此处（类似于 /var/lib）。
+    #应默认为 $HOME/.local/state。
+  export XDG_RUNTIME_DIR=/data/data/com.termux/files/usr/tmp/run
+    #用于存放非必需的、用户特定的数据文件，如套接字、命名管道等。
+    #不要求有默认值；如果未设置或未提供等效项，应发出警告。
+    #必须由用户拥有，访问模式为 0700。
+    #符合 OS 标准的完整文件系统。
+    #必须位于本地文件系统上。
+    #可能会被定期清理。
+    #每 6 小时修改一次，或设置 sticky bit（粘滞位）以实现持久化。
+    #仅在用户登录期间有效。
+    #不应存储大文件，因为它可能会被挂载为 tmpfs。
+    #pam_systemd 将此设置为 /run/user/$UID。
+#系统目录
+  export XDG_DATA_DIRS=/usr/local/share:/usr/share:/data/data/com.termux/files/usr/share
+    #由 : 分隔的目录列表（类似于 PATH）。
+    #应默认为 /usr/local/share:/usr/share。
+  export XDG_CONFIG_DIRS=/etc/xdg:/data/data/com.termux/files/usr/etc/xdg
+    #由 : 分隔的目录列表（类似于 PATH）。
+    #应默认为 /etc/xdg。

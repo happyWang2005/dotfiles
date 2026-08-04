@@ -1,0 +1,27 @@
+#!/bin/env bash
+#am start com.termux/.app.TermuxActivity
+# 显式加载系统环境配置
+#. $PREFIX/etc/profile
+#sv up pulseaudio
+if [ -z "$DISTRO" ]; then
+  DISTRO=debian
+fi
+exec pd login $DISTRO --fix-low-ports --work-dir=$PWD --shared-tmp \
+  --bind $HOME/.local/share/proot-distro/bashrc.bash:/root/.bashrc \
+  --bind $HOME/.shared.profile:/etc/profile.d/tprofile.sh \
+  --bind $HOME/.shared.bashrc:/root/.tbashrc \
+  --bind $HOME/.local/bin:/usr/local/bin \
+  --env LANG=$LANG \
+  --env DBUS_SESSION_BUS_PID=$DBUS_SESSION_BUS_PID \
+  --env DBUS_SESSION_BUS_ADDRESS=$DBUS_SESSION_BUS_ADDRESS \
+  --env XDG_RUNTIME_DIR=/data/data/com.termux/files/usr/tmp \
+  --env XDG_DATA_DIRS=/usr/local/share:/usr/share:/data/data/com.termux/files/usr/share \
+  --env XDG_CONFIG_DIRS=/etc/xdg:/data/data/com.termux/files/usr/etc/xdg \
+  --env QT_SCALE_FACTOR=2 \
+  --env QT_AUTO_SCREEN_SCALE_FACTOR=0 \
+  --env GDK_SCALE=2 \
+  --env GDK_DPI_SCALE=1 \
+  --env DISPLAY=:1 "$@"
+#--env GALLIUM_DRIVER=virpipe \
+#--bind $PREFIX/share/applications:/usr/local/share/applications \
+#--env QT_FONT_DPI=192

@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Application
+Name=Proot-Distro
+Comment=这是一个示例描述
+Exec=pdwarper -- %U
+Icon=applications-other
+Terminal=true
+Actions=isolated;
+Categories=Utility;System;
+Path=
+StartupNotify=false
+
+[Desktop Action isolated]
+Name=isolated
+Exec=proot-distro login debian --isolated -- %U

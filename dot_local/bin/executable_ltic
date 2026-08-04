@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+# 外层Termux执行→进入proot；proot内执行→直接启动
+
+# ========== 配置区 ==========
+#DISTRO="debian"
+if [ -z "$WARPER" ]; then
+  WARPER="pdwarper --no-kill-on-exit -- runuser -mu aid_$(id -un)"
+fi
+# ============================
+
+# 判断当前是否处于 proot 容器内部
+in_container() {
+  # 判断根是否被替换
+  if [[ $(readlink /proc/self/root) != "/" ]]; then
+    # "在容器内"
+    true
+  else
+    false
+    # "Termux外层"
+  fi
+}
+
+# 主逻辑
+if in_container; then
+  echo "[INFO] 当前已在proot容器"
+  exec "$@"
+else
+  # 传递全部参数进warper执行自身脚本
+  exec $WARPER "$@"
+fi

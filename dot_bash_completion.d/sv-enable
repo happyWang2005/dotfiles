@@ -1,0 +1,17 @@
+_sv_enable_disable() {
+    local cur
+
+    cur="${COMP_WORDS[COMP_CWORD]}"
+
+    # 补全服务名
+    local dir="$PREFIX/var/service"
+    [[ -d /service ]] && dir="/service"
+    [[ -d /etc/sv ]] && dir="/etc/sv"
+    [[ -d /var/service ]] && dir="/var/service"
+
+    if [[ -d "$dir" ]]; then
+        COMPREPLY=($(compgen -W "$(command ls "$dir" 2>/dev/null)" -- "$cur"))
+    fi
+}
+
+complete -F _sv_enable_disable sv-enable sv-disable

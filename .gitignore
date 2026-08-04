@@ -1,0 +1,33 @@
+# chezmoi 本机独立配置（每台机器内容不同，绝对禁止提交）
+chezmoi.toml
+chezmoi.local.toml
+
+# 系统垃圾文件
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+._*
+
+# 编辑器临时缓存
+.idea/
+.vscode/
+*.tmp
+*.temp
+
+# 开发依赖文件夹（仓库内测试产生）
+node_modules/
+__pycache__/
+venv/
+.venv/
+
+# 构建编译产物（你编译内核、bazel相关）
+build/
+bazel-*/
+out/
+
+# 任何手动放入仓库的密钥、临时文件
+*.key
+*.pem
+private_key*

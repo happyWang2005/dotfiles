@@ -1,0 +1,13 @@
+[user]
+	email = happywiy@qq.com
+	name = happywiy
+[color]
+	ui = auto
+[url "https://gh-proxy.com/https://github.com/"]
+	insteadOf = https://github.com/
+[credential "https://github.com"]
+	helper = 
+	helper = !/data/data/com.termux/files/usr/bin/gh auth git-credential
+[credential "https://gist.github.com"]
+	helper = 
+	helper = !/data/data/com.termux/files/usr/bin/gh auth git-credential

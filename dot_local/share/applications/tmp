@@ -1,0 +1,13 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=CLion
+Comment=C/C++ Cross-Platform IDE by JetBrains
+Exec=INSTALL_PATH/bin/clion.sh %f
+Icon=INSTALL_PATH/bin/clion.svg
+Categories=Development;IDE;Programming;C;C++;
+Keywords=c;cpp;cmake;debug;compiler;
+Terminal=false
+StartupWMClass=clion
+StartupNotify=true
+X-GNOME-UsesNotifications=true

@@ -1,0 +1,13 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=MySQL 客户端
+Name[zh_CN]=MySQL 客户端
+GenericName=数据库客户端
+Comment=启动并连接 MySQL 数据库
+Exec=mysql -uroot
+Icon=application-x-executable
+Terminal=true
+Categories=Development;Database;
+StartupNotify=false
+Path=

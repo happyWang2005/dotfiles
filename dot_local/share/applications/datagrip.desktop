@@ -1,0 +1,15 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=DataGrip
+Comment=Database IDE for SQL, PostgreSQL, MySQL, SQLite, Redis
+Exec=datagrip %f
+Icon=datagrip
+Categories=Development;IDE;Database;SQL;
+Keywords=sql;database;mysql;postgres;sqlite;migration;query;
+Terminal=false
+StartupWMClass=jetbrains-datagrip
+StartupNotify=true
+X-GNOME-UsesNotifications=true
+MimeType=text/x-sql;application/sql;text/csv;application/json;application/xml;text/yaml;text/tab-separated-values;
+ 

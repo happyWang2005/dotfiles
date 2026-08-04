@@ -1,0 +1,15 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=IntelliJ IDEA Ultimate
+Comment=Capable & Ergonomic Java IDE by JetBrains
+Exec=idea %f
+Icon=idea
+Categories=Development;IDE;Java;Kotlin;Programming;
+Keywords=java;kotlin;spring;gradle;maven;debug;
+Terminal=false
+StartupWMClass=jetbrains-idea
+StartupNotify=true
+X-GNOME-UsesNotifications=true
+MimeType=text/x-java-source;text/x-kotlin;text/x-groovy;application/x-java-archive;application/x-java-class;text/x-java-properties;application/xml;text/yaml;application/json;
+ 

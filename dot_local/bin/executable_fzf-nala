@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+pkgs=$(apt-cache search . | fzf --ignore-case --multi --preview "apt show {1}" | awk '{print $1}')
+nala install $pkgs

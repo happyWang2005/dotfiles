@@ -1,0 +1,22 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=CLion
+GenericName=C/C++ IDE
+Comment=Cross-platform IDE for C and C++
+# 替换为你的clion.sh完整路径，%f支持右键打开文件
+Exec="clion" %f
+# 图标，bin目录自带clion.svg/clion.png
+Icon=clion.svg
+Terminal=false
+# 分类，保证在开发菜单显示
+Categories=Development;IDE;Programming;C;C++;
+Keywords=c;cpp;cmake;debug;compiler;
+# 解决任务栏图标不匹配问题（关键）
+StartupWMClass=jetbrains-clion
+StartupNotify=true
+X-GNOME-UsesNotifications=true
+# 中文名称可选
+Name[zh_CN]=CLion C/C++开发工具
+MimeType=text/x-c;text/x-chdr;text/x-c++src;text/x-c++hdr;text/x-cmake;text/x-asm;text/x-objc;text/x-objc++src;text/x-makefile;text/x-patch;text/x-diff;
+ 

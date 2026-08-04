@@ -1,0 +1,23 @@
+_sv() {
+    local cur prev
+
+    cur="${COMP_WORDS[COMP_CWORD]}"
+    prev="${COMP_WORDS[COMP_CWORD-1]}"
+
+    # sv 基本命令
+    local commands="status up down restart reload start stop check log"
+
+    if [[ $COMP_CWORD -eq 1 ]]; then
+        COMPREPLY=($(compgen -W "$commands" -- "$cur"))
+    else
+        # 补全服务名
+        local dir=""
+        [[ -d "$PREFIX/var/service" ]] && dir="$PREFIX/var/service"
+
+        if [[ -d "$dir" ]]; then
+            COMPREPLY=($(compgen -W "$(command ls "$dir" 2>/dev/null)" -- "$cur"))
+        fi
+    fi
+}
+
+complete -F _sv sv

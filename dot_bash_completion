@@ -1,0 +1,3 @@
+for f in ~/.bash_completion.d/*; do
+  [ -f $f ] && source "$f"
+done
