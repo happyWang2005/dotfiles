@@ -1,0 +1,5 @@
+#!/data/data/com.termux/files/usr/bin/bash -l
+echo $0
+cat /proc/$$/cmdline
+env >$HOME/ENV
+sleep 20

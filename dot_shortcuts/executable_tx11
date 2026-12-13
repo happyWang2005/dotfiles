@@ -1,0 +1,39 @@
+#!/data/data/com.termux/files/usr/bin/bash -l
+am start com.termux/.app.TermuxActivity
+# 显式加载系统环境配置
+echo "msg tx11"
+#sv down virgl
+echo "#################################"
+env | grep DBUS
+echo "#################################"
+#trap "echo signal 1  ;$ExitCallback" 1
+trap "echo signal 2  ;" 2
+#trap "echo signal 3  ;$ExitCallback"  3
+#trap "echo signal 15 ;$ExitCallback"  15
+##trap "echo signal 17 ;$ExitCallback" 17
+#trap "echo signal 38 ;$ExitCallback" 38
+export DISPLAY=:1
+
+#SESSION="i3"
+#SESSION="startplasma-x11"
+#SESSION="xfce4-session"
+SESSION="startxfce4"
+
+#EXTENSIONS
+EXTENSIONS="
++extension MIT-SHM
++extension XFIXES
++extension RENDER
++extension RANDR
++extension COMPOSITE
++extension DAMAGE
++extension DOUBLE-BUFFER
++extension DPMS
++extension XVideo
++extension XVideo-MotionCompensation
++extension GLX
+"
+am start com.termux.x11/.MainActivity
+termux-toast 'start TX11 app'
+termux-x11 $DISPLAY $EXTENSIONS -xstartup " $SESSION"
+$ExitCallback

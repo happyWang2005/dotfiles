@@ -1,0 +1,43 @@
+#!/data/data/com.termux/files/usr/bin/bash -l
+# 显式加载系统环境配置
+. $PREFIX/etc/profile
+
+ExitCallback="
+sv down pulseaudio
+"
+#sv down virgl
+#trap "echo signal 1  ;$ExitCallback" 1  
+trap "echo signal 2  ;" 2  
+#trap "echo signal 3  ;$ExitCallback"  3  
+#trap "echo signal 15 ;$ExitCallback"  15 
+##trap "echo signal 17 ;$ExitCallback" 17
+#trap "echo signal 38 ;$ExitCallback" 38
+export DISPLAY=:1
+#if $ENALE_VIRGL == true 
+#then 
+#source 
+#fi
+
+SESSION="pd login debian --env DISPLAY=$DISPLAY --shared-tmp -- dbus-launch --exit-with-session startxfce4"
+
+#EXTENSIONS
+EXTENSIONS="
++extension MIT-SHM
++extension XFIXES
++extension RENDER
++extension RANDR
++extension COMPOSITE
++extension DAMAGE
++extension DOUBLE-BUFFER
++extension DPMS
++extension XVideo
++extension XVideo-MotionCompensation
++extension GLX
+"
+#export GALLIUM_DRIVER=virpipe
+#sv up virgl
+sv up pulseaudio
+am start  com.termux.x11/.MainActivity
+termux-toast 'debug'
+termux-x11 $DISPLAY $EXTENSIONS -xstartup " $SESSION"  2>err.log
+$ExitCallback
