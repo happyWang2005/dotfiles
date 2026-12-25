@@ -3,6 +3,7 @@ if status is-interactive
     zoxide init fish | source
     fzf --fish | source
     starship init fish | source
+    abbr add tcc termux-clipboard-set
     function y
         set tmp (mktemp -t "yazi-cwd.XXXXXX")
         command yazi $argv --cwd-file="$tmp"

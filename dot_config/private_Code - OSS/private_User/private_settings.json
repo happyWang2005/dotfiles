@@ -1,0 +1,6 @@
+  {
+  "editor.fontSize": 14,
+  "vim.useSystemClipboard": true,
+  "extensions.gallery.serviceUrl": "https://open-vsx.org/vscode/gallery"
+}
+
